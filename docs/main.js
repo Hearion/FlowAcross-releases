@@ -1,11 +1,11 @@
 /*
  * 流界官网脚本：
- * 1. 首屏交互演示——和应用一样的规则：只有相贴的边（蓝色接缝）能跨过去，其余边把光标挡住；
- *    可选「贴边停留 0.3 秒才跨屏」；Ctrl+Alt+←/→ 直接切换；键盘输入跟着光标走。
+ * 1. 首屏交互演示——照应用的桌面布局页画的，规则也一样：只有相贴的边（蓝色接缝）能跨过去，其余边把光标挡住；
+ *    可选「贴边停留 0.3 秒才跨屏」；Ctrl+Alt+←/→ 直接切换；「锁定本机」后切不出去；键盘输入跟着光标走。
+ *    状态栏和设备列表跟着键鼠所在的电脑变。
  * 2. 按访问者的系统突出对应的下载。
- * 3. 顶栏滚动后出现分隔线和毛玻璃底。
- * 4. 卡片悬停时，一团光跟着指针走。
- * 5. 各分节滚动到视野里时淡入。
+ * 3. 顶栏滚动后出现分隔线和半透明底。
+ * 4. 「外观」：自动 / 浅色 / 深色，和应用 0.2.7 的设置一样，只记在这个浏览器里。
  */
 (function () {
   "use strict";
@@ -20,45 +20,48 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ============ 卡片聚光：把指针位置写进 --mx / --my ============ */
-  Array.prototype.forEach.call(document.querySelectorAll(".features li, .dl-card"), function (el) {
-    el.addEventListener("pointermove", function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", e.clientX - r.left + "px");
-      el.style.setProperty("--my", e.clientY - r.top + "px");
-    });
-  });
+  /* ============ 外观：自动 / 浅色 / 深色 ============ */
+  (function () {
+    var seg = document.getElementById("theme-seg");
+    if (!seg) return;
+    var root = document.documentElement;
+    var buttons = Array.prototype.slice.call(seg.querySelectorAll("[data-theme-value]"));
 
-  /* ============ 滚动淡入：同一组里的元素依次出现 ============ */
-  if (!reduceMotion && "IntersectionObserver" in window) {
-    var revealIo = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          var el = en.target;
-          revealIo.unobserve(el);
-          el.classList.add("in");
-          // 淡入结束后摘掉类名，把 transition 还给卡片自己的悬停效果
-          setTimeout(function () {
-            el.classList.remove("reveal", "in");
-            el.style.removeProperty("--d");
-          }, 1100);
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
-    [".section-head", ".features li", ".steps li", ".p2p", ".facts div", ".tiles li", ".panel", ".dl-card", ".notice", ".faq", ".final-row"].forEach(
-      function (sel) {
-        Array.prototype.forEach.call(document.querySelectorAll(sel), function (el, i) {
-          // 已经在首屏里的不处理，免得闪一下
-          if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
-          el.style.setProperty("--d", Math.min(i, 5) * 70 + "ms");
-          el.classList.add("reveal");
-          revealIo.observe(el);
-        });
+    function show(value) {
+      buttons.forEach(function (b) {
+        var on = b.getAttribute("data-theme-value") === value;
+        b.setAttribute("aria-checked", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+      });
+    }
+    function pick(value) {
+      if (value === "auto") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", value);
+      try {
+        if (value === "auto") localStorage.removeItem("fa-site-theme");
+        else localStorage.setItem("fa-site-theme", value);
+      } catch (_) {
+        /* 存不了（隐私模式等）就只管这一次 */
       }
-    );
-  }
+      show(value);
+    }
+
+    buttons.forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        pick(b.getAttribute("data-theme-value"));
+      });
+      // 单选组的键盘习惯：方向键在几项之间移动并选中
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        var next = buttons[(i + d + buttons.length) % buttons.length];
+        next.focus();
+        pick(next.getAttribute("data-theme-value"));
+      });
+    });
+    show(root.getAttribute("data-theme") || "auto");
+  })();
 
   /* ============ 按系统推荐下载 ============ */
   (function () {
@@ -109,6 +112,12 @@
   var cursorEl = document.getElementById("cursor");
   var dwellEl = document.getElementById("dwell");
   var statusName = document.getElementById("status-name");
+  var statusPill = document.getElementById("status-pill");
+  var statusText = document.getElementById("status-text");
+  var lockToggle = document.getElementById("lock-toggle");
+  var lockLabel = document.getElementById("lock-label");
+  var devRows = Array.prototype.slice.call(document.querySelectorAll("#demo [data-dev]"));
+  var locked = false;
   var dwellToggle = document.getElementById("dwell-toggle");
   var hint = document.getElementById("demo-hint");
 
@@ -120,10 +129,10 @@
   var LAYOUTS = {
     wide: {
       W: 1000,
-      H: 520,
+      H: 400,
       rects: [
-        { x: 100, y: 170, w: 380, h: 246 },
-        { x: 494, y: 104, w: 420, h: 236 },
+        { x: 96, y: 128, w: 372, h: 232 },
+        { x: 482, y: 44, w: 430, h: 250 },
       ],
     },
     narrow: {
@@ -207,6 +216,13 @@
       el.classList.toggle("active", j === i);
     });
     statusName.textContent = NAMES[i];
+    // 右侧的设备列表：键鼠所在的那台展开、标「控制中」，另一台是「在线」
+    devRows.forEach(function (row, j) {
+      var state = row.querySelector(".dev-state");
+      row.classList.toggle("on", j === i);
+      state.classList.toggle("input", j === i);
+      state.textContent = j === i ? "控制中" : "在线";
+    });
     if (flashY !== undefined && !reduceMotion) {
       seamEl.classList.remove("flash");
       void seamEl.offsetWidth; // 重新触发动画
@@ -265,7 +281,8 @@
       var t = (seamX - cx) / (tx - cx);
       if (t >= 0 && t <= 1) yi = cy + t * (ty - cy);
     }
-    var crossing = yi !== null && yi >= seamTop && yi <= seamBottom;
+    // 锁定本机后，接缝也跨不过去
+    var crossing = !locked && yi !== null && yi >= seamTop && yi <= seamBottom;
 
     if (crossing && !dwellToggle.checked) {
       resetDwell();
@@ -407,7 +424,7 @@
       e.preventDefault();
       stopAutoplay();
       var target = e.key === "ArrowLeft" ? 0 : 1;
-      if (target !== active) {
+      if (target !== active && !locked) {
         var c = center(target);
         setActive(target, c.y);
         cx = c.x;
@@ -432,6 +449,17 @@
   }
 
   dwellToggle.addEventListener("change", resetDwell);
+
+  /* ---- 锁定本机：键鼠不从现在这台切出去，边缘和快捷键都停用 ---- */
+  lockToggle.addEventListener("click", function () {
+    stopAutoplay();
+    resetDwell();
+    locked = !locked;
+    lockToggle.setAttribute("aria-pressed", locked ? "true" : "false");
+    lockLabel.textContent = locked ? "解除锁定" : "锁定本机";
+    statusPill.setAttribute("data-mode", locked ? "locked" : "sharing");
+    statusText.textContent = locked ? "已锁定本机" : "共享中";
+  });
 
   /* ---- 首次进入视野时播放一次：在 Mac 上打字 → 光标滑过接缝 → 在 Windows 上接着打 ---- */
   var LINE_A = "在 Mac 上写一半";

@@ -9,8 +9,8 @@
       content="流界 FlowAcross 是支持 Mac、Windows 和 Linux 的键鼠共享软件，让两台或多台电脑共用一套键盘鼠标。支持鼠标跨屏，复制的文字、文件和截图在另一台直接粘贴，局域网直连、端到端加密，无需注册账号。下载 macOS、Windows 和 Linux 安装包，查看配对与使用方法。"
     />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a101d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151d2d" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content="流界 FlowAcross｜Mac、Windows、Linux 键鼠共享" />
     <meta property="og:description" content="两台或多台电脑共用一套键盘鼠标，鼠标跨屏，复制的文字、文件和图片直接粘贴。局域网直连，端到端加密，无需账号。" />
     <meta property="og:site_name" content="流界 FlowAcross" />
@@ -29,7 +29,13 @@
     <meta name="twitter:image:alt" content="流界 FlowAcross 应用图标" />
     <link rel="canonical" href="https://flow.bapihou.com/" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="preload" href="assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      /* 外观：记住的是「浅色 / 深色」，没记就跟随系统。放在样式表前面，免得闪一下。 */
+      try {
+        var t = localStorage.getItem("fa-site-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <script type="application/ld+json">
       {
@@ -50,7 +56,7 @@
             "name": "流界 FlowAcross 官网｜Mac、Windows、Linux 键鼠共享软件下载",
             "description": "让两台或多台电脑共用一套键盘鼠标，支持 Mac、Windows 和 Linux 之间跨屏控制，以及文字、文件和图片的跨设备复制粘贴。",
             "inLanguage": "zh-CN",
-            "dateModified": "2026-11-20",
+            "dateModified": "2026-12-01",
             "isPartOf": { "@id": "https://flow.bapihou.com/#website" },
             "mainEntity": { "@id": "https://flow.bapihou.com/#software" },
             "hasPart": { "@id": "https://flow.bapihou.com/#faq" }
@@ -70,7 +76,7 @@
             "sameAs": "https://github.com/Hearion/FlowAcross-releases",
             "isAccessibleForFree": true,
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-            "featureList": ["跨电脑键鼠共享", "多显示器布局", "文本剪贴板同步", "文件复制传输", "图片与截图复制粘贴", "跨屏边缘浮光提示", "熄屏后唤醒屏幕与保持屏幕常亮", "全屏或指定应用时自动锁定键鼠", "连接延迟显示", "音量与播放媒体键跨电脑控制", "局域网直连与端到端加密"]
+            "featureList": ["跨电脑键鼠共享", "多显示器布局", "文本剪贴板同步", "文件复制传输", "文件传输限速", "图片与截图复制粘贴", "快捷键自定义与映射", "浅色与深色外观", "跨屏边缘浮光提示", "熄屏后唤醒屏幕与保持屏幕常亮", "全屏或指定应用时自动锁定键鼠", "连接延迟显示", "音量与播放媒体键跨电脑控制", "局域网直连与端到端加密"]
           },
           {
             "@type": "FAQPage",
@@ -127,7 +133,7 @@
                 "name": "Mac 用 Wi‑Fi 时，鼠标每秒顿一下怎么办？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "这是 macOS 的 AWDL（隔空投送、随航等功能用的无线通道）周期性占用网卡造成的。在流界设置里打开「低延迟模式」，有设备连着时会临时关闭 AWDL，断开后自动恢复；也可以改用网线。"
+                  "text": "这是 macOS 的 AWDL（隔空投送、随航等功能用的无线通道）周期性占用网卡造成的。在「设置 › 跨屏与键鼠」里打开「低延迟模式」，有设备连着时会临时关闭 AWDL，断开后自动恢复；也可以改用网线。"
                 }
               },
               {
@@ -135,7 +141,23 @@
                 "name": "能复制文件和图片吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "都可以。在一台电脑上复制文字、文件（访达、资源管理器里复制也行），或者截图、复制一张图片，把键鼠切到另一台直接粘贴。文件会自动传过去，进度显示在侧栏。图片直接粘贴需要两台电脑都是 0.2.0 或更新的版本，单张不超过 64 MB。富文本格式暂不同步，跨屏拖拽传输在后续计划里。"
+                  "text": "都可以。在一台电脑上复制文字、文件（访达、资源管理器里复制也行），或者截图、复制一张图片，把键鼠切到另一台直接粘贴。文件会自动传过去，进度显示在「文件传输」页，0.2.7 起收到文件或图片时还会发一条系统通知。图片直接粘贴需要两台电脑都是 0.2.0 或更新的版本，单张不超过 64 MB。富文本格式暂不同步，跨屏拖拽传输在后续计划里。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "界面能换成深色吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以（0.2.7 起）。在「设置 › 通用 › 外观」里选自动、浅色或深色，默认是自动，跟随系统。这个选择只记在这台电脑上，不随配对同步。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "传大文件时鼠标发卡怎么办？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "0.2.7 起可以在「文件传输」页给文件传输限速，可选 0.5、1、2、5、10 MB/s，给键鼠留出带宽。默认不限速。条件允许的话改用网线，传文件和跨屏都更稳。"
                 }
               },
               {
@@ -159,7 +181,7 @@
                 "name": "打游戏或演示时，能自动锁定键鼠吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "可以（0.2.5 起）。在「设置 › 跨屏与键鼠」里打开「全屏时锁定在本机」，或者把常用的游戏、演示、远程桌面软件加进应用名单。它们在前台时键鼠自动锁定在这台电脑，鼠标甩到屏幕边也不会切走，退出全屏或切到别的应用后恢复。Linux 的 Wayland 会话查不到前台应用，不支持这项。"
+                  "text": "可以（0.2.5 起）。在「设置 › 跨屏与键鼠」里打开「全屏时自动锁定在本机」，或者把常用的游戏、演示、远程桌面软件加进应用名单。它们在前台时键鼠自动锁定在这台电脑，鼠标甩到屏幕边也不会切走，退出全屏或切到别的应用后恢复。Linux 的 Wayland 会话查不到前台应用，不支持这项。"
                 }
               },
               {
@@ -167,7 +189,7 @@
                 "name": "怎么知道两台电脑之间的网络好不好？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "0.2.5 起设备列表和设备详情里会显示到每台电脑的网络延迟，延迟偏高时给出处理建议（改用网线或 5 GHz Wi‑Fi、关掉 VPN、Mac 上打开低延迟模式）。Mac 上还可以在「设置 › 通用」或菜单栏的流界菜单里打开「在菜单栏显示网络状态」，菜单栏的流界图标会按延迟变成绿色（流畅）、橙色（一般）或红色（偏高）。"
+                  "text": "0.2.5 起设备列表和设备详情里会显示到每台电脑的网络延迟，延迟偏高时给出处理建议（改用网线或 5 GHz Wi‑Fi、关掉 VPN、Mac 上打开低延迟模式）。Mac 上还可以在「设置 › 通用」里打开「菜单栏图标显示延迟」（菜单栏的流界菜单里也能开关），菜单栏的流界图标会按延迟变成绿色（流畅）、橙色（一般）或红色（偏高）。"
                 }
               },
               {
@@ -199,7 +221,7 @@
                 "name": "用 Windows 键盘控制 Mac，Ctrl、Win、Alt 能按 Mac 的习惯来吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "可以。在 Mac 上的流界里打开「设置 › 跨屏与键鼠」，找到「Windows 键盘的修饰键」：Windows 习惯（Ctrl 当 ⌘ 用，默认）、Mac 键位（空格旁边的 Alt 当 ⌘ 用）、直通，或者分别指定每个键。"
+                  "text": "可以。在 Mac 上的流界里打开「快捷键」页，找到「Windows 键盘的修饰键」：Windows 习惯（Ctrl 当 ⌘ 用，默认）、Mac 键位（空格旁边的 Alt 当 ⌘ 用）、直通，或者分别指定每个键。"
                 }
               },
               {
@@ -207,7 +229,7 @@
                 "name": "怎么更新？更新时会不会卡住键鼠？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "流界启动后会定期检查新版本，发现后在主界面提示。点「立即更新」后会先校验安装包签名，再松开远端按键、把键鼠还给本机，然后安装并自动重新打开。"
+                  "text": "流界启动后会定期检查新版本，发现后在主界面提示。想早点用上新功能，可以在「设置 › 软件更新」里打开「接收测试版」（0.2.7 起）。点「立即更新」后会先校验安装包签名，再松开远端按键、把键鼠还给本机，然后安装并自动重新打开。"
                 }
               },
               {
@@ -247,94 +269,148 @@
     <main id="main">
       <!-- ============ 首屏 ============ -->
       <section class="hero" id="top">
-        <div class="wrap hero-copy">
-          <p class="eyebrow"><span class="tag">早期版本</span>流界 FlowAcross · Mac、Windows、Linux 键鼠共享软件</p>
-          <h1>一套键鼠，<br class="br-sm" /><span class="grad">自由跨屏。</span></h1>
-          <p class="lede">
-            流界让两台或多台电脑共用一套键盘鼠标。把屏幕按桌上的摆放排好，鼠标移过相贴的边，就进入了另一台电脑。键盘跟着过去，复制的文字、文件和截图也能直接粘贴。Mac、Windows
-            和 Linux 互相控制，局域网直连，端到端加密，不用注册账号。
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="#download" data-os-cta>
-              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
-              <span data-os-label>下载流界</span>
+        <div class="wrap hero-head">
+          <div>
+            <a class="eyebrow" href="https://github.com/Hearion/FlowAcross-releases/releases/latest">
+              0.2.7 新版：界面重做，外观可选浅色深色
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-5-5m5 5l-5 5" /></svg>
             </a>
-            <a class="btn btn-ghost btn-lg" href="#demo">先在这里试试</a>
+            <h1>一套键鼠，<br />自由<em>跨屏</em>。</h1>
           </div>
-          <p class="cta-note" data-os-note>macOS（Apple 芯片与 Intel 通用）、Windows 10 及以上、<a href="#download">Linux（x86_64）</a></p>
-          <ul class="hero-specs">
-            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>局域网直连</li>
-            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>端到端加密</li>
-            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>不用注册账号</li>
-            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Mac、Windows、Linux 互控</li>
-          </ul>
+          <div>
+            <p class="lede">
+              流界 FlowAcross 是 Mac、Windows、Linux 之间的键鼠共享软件。鼠标移过相贴的屏幕边，就到了另一台电脑，键盘跟着过去，复制的文字、文件和截图直接粘贴。局域网直连，端到端加密，不用注册账号。
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary btn-lg" href="#download" data-os-cta>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
+                <span data-os-label>下载流界</span>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#demo">先在下面试试</a>
+            </div>
+            <p class="cta-note" data-os-note>macOS（Apple 芯片与 Intel 通用）、Windows 10 及以上、<a href="#download">Linux（x86_64）</a></p>
+          </div>
         </div>
 
-        <!-- 交互演示：和应用里的布局图同一套画法 -->
+        <!-- 交互演示：照应用 0.2.7 的桌面布局页画的，导航栏和设备列表只是示意，状态栏、布局图和开关能用 -->
         <div class="wrap">
-          <figure class="demo" id="demo">
-            <div class="demo-top" aria-hidden="true">
-              <span class="lights"><i></i><i></i><i></i></span>
-              <span class="demo-title">流界 · 设备布局</span>
-              <span class="demo-live">演示</span>
-            </div>
-            <div class="stage" id="stage" role="group" aria-label="交互演示：两台电脑的屏幕并排摆放">
-              <input
-                class="demo-input"
-                id="demo-input"
-                type="text"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-                aria-label="演示输入：打的字会出现在键鼠所在的那块屏幕上"
-                aria-describedby="demo-hint"
-              />
-              <div class="stage-inner" id="stage-inner">
-                <div class="screen hue-0" data-screen="0">
-                  <div class="screen-win" aria-hidden="true">
-                    <span class="win-bar"><i></i><i></i><i></i></span>
-                    <p class="win-text"><span class="typed"></span><span class="caret"></span></p>
-                  </div>
-                  <div class="screen-foot">
-                    <span class="screen-name">MacBook Pro</span>
-                    <span class="screen-os">macOS，1512 × 982</span>
-                  </div>
-                  <span class="pill">控制中</span>
-                </div>
-                <div class="screen hue-1" data-screen="1">
-                  <div class="screen-win" aria-hidden="true">
-                    <span class="win-bar"><i></i><i></i><i></i></span>
-                    <p class="win-text"><span class="typed"></span><span class="caret"></span></p>
-                  </div>
-                  <div class="screen-foot">
-                    <span class="screen-name">书房台式机</span>
-                    <span class="screen-os">Windows，2560 × 1440</span>
-                  </div>
-                  <span class="pill">控制中</span>
-                </div>
-                <span class="seam" id="seam" aria-hidden="true"></span>
-                <span class="dwell" id="dwell" aria-hidden="true"
-                  ><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" /></svg
-                ></span>
-                <span class="cursor" id="cursor" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.6L10 18.5z" /></svg
-                ></span>
+          <figure class="app" id="demo" aria-label="交互演示：流界的桌面布局页">
+            <div class="app-rail" aria-hidden="true">
+              <div class="app-brand">
+                <img src="assets/logo.png" width="30" height="30" alt="" />
+                <span><b>流界</b><small>FlowAcross</small></span>
+              </div>
+              <div class="app-nav">
+                <span class="cur"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="10" height="12" rx="1.5" /><rect x="15" y="9" width="6" height="9" rx="1.5" /></svg>桌面布局</span>
+                <span><svg class="i" viewBox="0 0 24 24"><path d="M8 4v15m0 0l-3.5-3.5M8 19l3.5-3.5M16 20V5m0 0l-3.5 3.5M16 5l3.5 3.5" /></svg>文件传输</span>
+                <span><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6.5 10h1M10.5 10h1M14.5 10h1M8 14h8" /></svg>快捷键</span>
+                <span><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>设置</span>
+              </div>
+              <div class="app-rail-foot">
+                <svg class="i" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z" /><path d="M9 12l2 2 4-4" /></svg>局域网直连
               </div>
             </div>
-            <figcaption class="demo-bar">
-              <p class="status" aria-live="polite">
-                <span class="dot" aria-hidden="true"></span>键鼠在&nbsp;<b id="status-name">MacBook Pro</b>
-              </p>
-              <label class="switch">
-                <input type="checkbox" id="dwell-toggle" />
-                <span class="track" aria-hidden="true"></span>
-                贴边停留 0.3 秒才跨屏
-              </label>
-              <p class="hint" id="demo-hint">
-                把鼠标移过<span class="seam-chip" aria-hidden="true"></span>蓝色接缝，或点一下画布后按
-                <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd> 切换，再随手打几个字。
-              </p>
-            </figcaption>
+
+            <div class="app-main">
+              <div class="app-top">
+                <p class="app-live" aria-live="polite">
+                  <span class="status" id="status-pill" data-mode="sharing"><i aria-hidden="true"></i><span id="status-text">共享中</span></span>
+                  <span class="route">
+                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 7.5-6.2 1.6L10 18.5z" /></svg>
+                    键鼠在&nbsp;<b id="status-name">MacBook Pro</b>
+                  </span>
+                </p>
+                <button type="button" class="app-btn" id="lock-toggle" aria-pressed="false">
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>
+                  <span id="lock-label">锁定本机</span>
+                </button>
+              </div>
+
+              <div class="app-page">
+                <div class="app-work">
+                  <div class="app-title">
+                    <b>桌面布局</b>
+                    <p class="hint" id="demo-hint">
+                      把鼠标移过<span class="seam-chip" aria-hidden="true"></span>蓝色接缝，或点一下画布后按
+                      <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd> 切换，再随手打几个字。
+                    </p>
+                  </div>
+
+                  <div class="map">
+                    <div class="map-head">
+                      <b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="10" height="12" rx="1.5" /><rect x="15" y="9" width="6" height="9" rx="1.5" /></svg>显示器编排</b>
+                      <span>2 台设备 · 2 块屏幕</span>
+                    </div>
+                    <div class="stage" id="stage" role="group" aria-label="交互演示：两台电脑的屏幕并排摆放">
+                      <input
+                        class="demo-input"
+                        id="demo-input"
+                        type="text"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        aria-label="演示输入：打的字会出现在键鼠所在的那块屏幕上"
+                        aria-describedby="demo-hint"
+                      />
+                      <div class="stage-inner" id="stage-inner">
+                        <div class="screen" data-screen="0">
+                          <span class="screen-spec" aria-hidden="true">内建显示器</span>
+                          <div class="screen-win" aria-hidden="true">
+                            <p class="win-text"><span class="typed"></span><span class="caret"></span></p>
+                          </div>
+                          <div class="screen-foot">
+                            <span class="screen-name">MacBook Pro</span>
+                            <span class="screen-os">macOS · 1512×982</span>
+                          </div>
+                          <span class="pill">控制中</span>
+                        </div>
+                        <div class="screen" data-screen="1">
+                          <span class="screen-spec" aria-hidden="true">显示器 1</span>
+                          <div class="screen-win" aria-hidden="true">
+                            <p class="win-text"><span class="typed"></span><span class="caret"></span></p>
+                          </div>
+                          <div class="screen-foot">
+                            <span class="screen-name">书房台式机</span>
+                            <span class="screen-os">Windows · 2560×1440</span>
+                          </div>
+                          <span class="pill">控制中</span>
+                        </div>
+                        <span class="seam" id="seam" aria-hidden="true"></span>
+                        <span class="dwell" id="dwell" aria-hidden="true"
+                          ><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" /></svg
+                        ></span>
+                        <span class="cursor" id="cursor" aria-hidden="true"
+                          ><svg viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.6L10 18.5z" /></svg
+                        ></span>
+                      </div>
+                    </div>
+                    <div class="map-foot">
+                      <span><i class="seam-key" aria-hidden="true"></i>1 条跨屏接缝</span>
+                      <span><i class="input-key" aria-hidden="true"></i>键鼠所在</span>
+                      <label class="switch">
+                        贴边停留 0.3 秒才跨屏
+                        <input type="checkbox" id="dwell-toggle" />
+                        <span class="track" aria-hidden="true"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-side" aria-hidden="true">
+                  <p class="app-side-title">设备 <span>2</span></p>
+                  <div class="dev on" data-dev="0">
+                    <span class="dev-icon"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.5" /><path d="M2 19h20" /></svg></span>
+                    <span><b>MacBook Pro</b><small>macOS · 1 屏 · 本机</small></span>
+                    <span class="dev-state input">控制中</span>
+                  </div>
+                  <div class="dev" data-dev="1">
+                    <span class="dev-icon"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5" /><path d="M9 20h6M12 16.5V20" /></svg></span>
+                    <span><b>书房台式机</b><small>Windows · 1 屏 · 2 ms</small></span>
+                    <span class="dev-state">在线</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </figure>
         </div>
       </section>
@@ -342,124 +418,204 @@
       <!-- ============ 功能 ============ -->
       <section class="section" id="features" aria-labelledby="features-title">
         <div class="wrap">
-          <header class="section-head center">
-            <p class="kicker">功能</p>
-            <h2 id="features-title">多台电脑共享键鼠，像同一台电脑那样用</h2>
+          <header class="section-head">
+            <h2 id="features-title">多台电脑共享键鼠，<br />像同一台电脑那样用</h2>
             <p>不用切输入、不用找另一套键盘。光标往哪去，键盘就跟到哪。</p>
           </header>
 
-          <ul class="features">
-            <li class="f-wide">
-              <svg class="i fi" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="2.5" y="5" width="8.5" height="12" rx="1.5" /><rect x="13" y="5" width="8.5" height="12" rx="1.5" /><path d="M12 8v6" class="acc" />
-              </svg>
-              <h3>移过相贴的边就跨屏</h3>
-              <p>按真实摆放拖动屏幕，自动吸附到相邻边缘。多显示器照样排；只有真正贴着的边才能跨过去。拿起哪台电脑自己的鼠标，就从哪台接着用。</p>
-              <div class="f-art art-layout" aria-hidden="true">
-                <span class="a-scr hue-0"></span>
-                <span class="a-scr hue-1"></span>
-                <i class="a-seam"></i>
-                <i class="a-trail"></i>
-                <svg class="a-cur" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.6L10 18.5z" /></svg>
+          <!-- 三段大图：每段一块照应用画的界面，和文字左右交替 -->
+          <div class="chaps">
+            <article class="chap">
+              <div class="chap-text">
+                <h3>移过相贴的边就跨屏</h3>
+                <p>按桌上的真实摆放拖动屏幕，自动吸附到相邻边缘。亮着蓝色接缝的边，鼠标就能跨过去。</p>
+                <ul class="points">
+                  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>多显示器照样排，只有真正贴着的边才能跨</li>
+                  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>拿起哪台电脑自己的鼠标，就从哪台接着用</li>
+                  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>在一台上拖好布局，其他电脑跟着变</li>
+                </ul>
               </div>
-            </li>
+              <div class="shot" aria-hidden="true">
+                <div class="pane">
+                  <div class="pane-head"><b>显示器编排</b><span>3 台设备 · 4 块屏幕</span><span class="sel">跨边方式　严格对齐<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span></div>
+                  <div class="shot-canvas">
+                    <span class="s-scr"><small>显示器 2</small><b>扩展屏</b><em>1920×1080</em></span>
+                    <span class="s-scr"><small>显示器 1</small><b>书房台式机</b><em>3840×2160（150%）</em></span>
+                    <span class="s-scr on"><small>内建显示器</small><b>MacBook Pro</b><em>1512×982</em><i class="s-state">控制中</i></span>
+                    <span class="s-scr"><small>显示器 1</small><b>客厅小主机</b><em>1920×1080</em></span>
+                    <i class="s-seam"></i>
+                    <i class="s-seam"></i>
+                    <svg class="s-cur" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.6L10 18.5z" /></svg>
+                  </div>
+                  <div class="map-foot"><span><i class="seam-key"></i>2 条跨屏接缝</span><span><i class="input-key"></i>键鼠所在</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="chap">
+              <div class="chap-text">
+                <h3>复制文字、文件和图片</h3>
+                <p>在这台复制文字、文件，或者截一张图，把键鼠切过去直接粘贴。</p>
+                <ul class="points">
+                  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>文件自动传过去，收到时发一条系统通知</li>
+                  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>超过 1 GB 的点一下再接收</li>
+                  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>传大文件时可以限速，不和键鼠抢带宽</li>
+                </ul>
+              </div>
+              <div class="shot" aria-hidden="true">
+                <div class="pane">
+                  <div class="pane-head"><b>最近传输</b><span class="count">2</span></div>
+                  <div class="xfer running">
+                    <span class="xfer-icon"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5m0 0l-5 5m5-5l5 5" /></svg></span>
+                    <span class="xfer-info"><b>设计稿.zip</b><small>发往 书房台式机 · 1.2 GB</small><span class="bar"><i></i></span></span>
+                    <span class="app-btn">取消</span>
+                  </div>
+                  <div class="xfer">
+                    <span class="xfer-icon"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14m0 0l-5-5m5 5l5-5" /></svg></span>
+                    <span class="xfer-info"><b>屏幕截图.png<span class="badge-ok">可直接 ⌘V 粘贴</span></b><small>来自 书房台式机 · 840 KB</small></span>
+                  </div>
+                </div>
+                <div class="pane">
+                  <div class="f-row"><span class="f-label">共享剪贴板<small>在一台电脑复制文字、文件或截图，切到另一台直接粘贴</small></span><span class="track on"></span></div>
+                  <div class="f-row"><span class="f-label">文件传输限速（MB/s）<small>传文件时不超过这个速度，给键鼠留出带宽</small></span><span class="seg"><span>不限</span><span>0.5</span><span>1</span><span class="on">2</span><span>5</span><span>10</span></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="chap">
+              <div class="chap-text">
+                <h3>快捷键自己定</h3>
+                <p>默认 <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd> 切到左右相邻的电脑，组合键可以改成顺手的。</p>
+                <ul class="points">
+                  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>给某一台电脑设一组直达的键</li>
+                  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>再设一组键，随时回到这台电脑</li>
+                  <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>快捷键映射：在这台按一组键，让另一台执行</li>
+                </ul>
+              </div>
+              <div class="shot" aria-hidden="true">
+                <div class="pane">
+                  <div class="pane-head"><b>快速切换</b></div>
+                  <div class="f-row"><span class="f-label">切到左侧相邻电脑<small>按桌面布局里的位置，切到左边最近的一台</small></span><span class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd></span></div>
+                  <div class="f-row"><span class="f-label">切到右侧相邻电脑<small>按桌面布局里的位置，切到右边最近的一台</small></span><span class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>→</kbd></span></div>
+                  <div class="f-row"><span class="f-label">直达「书房台式机」<small>无论在布局的哪一侧，一键直达</small></span><span class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>1</kbd></span></div>
+                </div>
+                <div class="pane">
+                  <div class="pane-head"><b>快捷键映射</b><span>在本机触发，其他电脑执行</span></div>
+                  <div class="f-row"><span class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>S</kbd><span class="to">→ 发送</span><kbd>S</kbd><span class="to">给</span></span><span class="sel">书房台式机<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 更多设置 ============ -->
+      <section class="section" id="more" aria-labelledby="more-title">
+        <div class="wrap">
+          <header class="section-head">
+            <h2 id="more-title">防误触、锁定和键位，<br />按你的习惯来</h2>
+          </header>
+
+          <ul class="more">
             <li>
-              <svg class="i fi" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z" /><path d="M9 12l2 2 4-4" />
-              </svg>
               <h3>不会一不小心跨过去</h3>
-              <p>可选按住修饰键才跨屏、贴边停留一会儿才跨屏、角落死区。按着鼠标拖东西时不会切换。</p>
-            </li>
-            <li>
-              <svg class="i fi" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6.5 10h1M10.5 10h1M14.5 10h1M8 14h8" />
-              </svg>
-              <h3>快捷键切换与锁定</h3>
-              <p>
-                <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>←</kbd><kbd>→</kbd>
-                直接切到左右相邻的电脑。打游戏或演示时打开「锁定在本机」，键鼠就不会从这台切出去；也可以设成全屏或指定的应用在前台时自动锁定。
-              </p>
-            </li>
-            <li class="f-wide">
-              <svg class="i fi" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="6" y="4" width="12" height="17" rx="2" /><path d="M9 4.5V3h6v1.5M9.5 11h5M9.5 15h5" />
-              </svg>
-              <h3>复制文字、文件和图片</h3>
-              <p>在这台复制文字、文件，或者截一张图，把键鼠切过去直接粘贴，文件会自动传过去。超过 1 GB 的点一下再接收；文件和图片的共享可以单独关掉。</p>
-              <div class="f-art art-clip" aria-hidden="true">
-                <span><b>TXT</b>一段文字<em>直接粘贴</em></span>
-                <span><b>FILE</b>设计稿.zip<em>自动传输</em></span>
-                <span><b>PNG</b>屏幕截图<em>直接粘贴</em></span>
+              <p>可以按住修饰键才跨屏、贴边停留一会儿才跨屏，屏幕角落不触发。按着鼠标拖东西时不会切换。</p>
+              <div class="f-art" aria-hidden="true">
+                <div class="f-row">跨屏触发<span class="sel">按住 Ctrl<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span></div>
+                <div class="f-row">贴边停留延迟<span class="seg"><span>立即</span><span class="on">0.3 秒</span><span>0.6 秒</span></span></div>
               </div>
             </li>
             <li>
-              <svg class="i fi" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 7h10M7 7l3-3M7 7l3 3M17 17H7m10 0l-3-3m3 3l-3 3" />
-              </svg>
-              <h3>⌘ 与 Ctrl 自动互换</h3>
-              <p>
-                用 Mac 键盘控制 Windows 时，<kbd>⌘</kbd><kbd>C</kbd> 就是 <kbd>Ctrl</kbd><kbd>C</kbd>，手上的习惯不用改。反过来用
-                Windows 键盘控制 Mac，键位可以按 Windows 习惯、Mac 键盘位置或自己定。
-              </p>
+              <h3>游戏和演示时锁在本机</h3>
+              <p>点一下「锁定本机」，键鼠就不会从这台切出去。也可以设成全屏，或者指定的应用在前台时自动锁定，退出后恢复。</p>
+              <div class="f-art" aria-hidden="true">
+                <div class="f-row"><span class="status" data-mode="locked"><i></i>已自动锁定：Keynote</span></div>
+                <div class="f-row">全屏时自动锁定在本机<span class="track on"></span></div>
+              </div>
             </li>
             <li>
-              <svg class="i fi" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 12a8 8 0 0113.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 01-13.7 5.6L4 15.3M4 20v-4.7h4.7" />
-              </svg>
-              <h3>断网也不卡键</h3>
-              <p>断网后 1.5 秒内就把键鼠还给本机。出错时先松开远端所有按键，再告诉你原因和处理办法。</p>
+              <h3>⌘ 与 Ctrl 自动互换</h3>
+              <p>用 Mac 键盘控制 Windows，手上的习惯不用改。反过来用 Windows 键盘控制 Mac，键位按 Windows 习惯、Mac 键盘位置或自己定。</p>
+              <div class="f-art" aria-hidden="true">
+                <div class="f-row">在 Mac 上按<span class="keys"><kbd>⌘</kbd><kbd>C</kbd></span></div>
+                <div class="f-row">Windows 收到<span class="keys"><kbd>Ctrl</kbd><kbd>C</kbd></span></div>
+              </div>
+            </li>
+            <li>
+              <h3>浅色、深色随你选</h3>
+              <p>0.2.7 起界面可以固定用浅色或深色，默认跟随系统。这个页面用的是同一套配色，点下面的「外观」试试。</p>
+              <div class="f-art">
+                <div class="f-row">
+                  <span class="f-label" id="theme-label">外观<small>自动时跟随系统的浅色 / 深色</small></span>
+                  <span class="seg" role="radiogroup" aria-labelledby="theme-label" id="theme-seg">
+                    <button type="button" role="radio" aria-checked="true" data-theme-value="auto">自动</button>
+                    <button type="button" role="radio" aria-checked="false" data-theme-value="light">浅色</button>
+                    <button type="button" role="radio" aria-checked="false" data-theme-value="dark">深色</button>
+                  </span>
+                </div>
+              </div>
             </li>
           </ul>
         </div>
       </section>
 
       <!-- ============ 上手 ============ -->
-      <section class="section section-alt" id="start" aria-labelledby="start-title">
+      <section class="section band-surface" id="start" aria-labelledby="start-title">
         <div class="wrap">
-          <header class="section-head center">
-            <p class="kicker">上手</p>
+          <header class="section-head">
             <h2 id="start-title">三步开始 Mac 与 Windows 键鼠共享</h2>
+            <p>两台电脑连在同一个局域网里就行，不用注册账号。</p>
           </header>
 
           <ol class="steps">
             <li>
-              <span class="step-no">01</span>
+              <span class="step-no">1</span>
               <h3>两台电脑都装上流界</h3>
               <p>Mac 第一次打开时，按提示在系统设置里打开「辅助功能」和「输入监控」，流界才能读取和发送键鼠。可以设为开机自动启动。</p>
-            </li>
-            <li>
-              <span class="step-no">02</span>
-              <h3>核对配对码</h3>
-              <p>同一局域网里的电脑会自动出现。两边显示同一个 6 位码（每次配对都不一样），逐位核对后确认。</p>
-              <div class="code" aria-label="配对码示例 428916">
-                <span>4</span><span>2</span><span>8</span><span>9</span><span>1</span><span>6</span>
+              <div class="step-art" aria-hidden="true">
+                <div class="f-row"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2" /><path d="M5 10h14M12 10v5m0 0l-3 5m3-5l3 5" /></svg>辅助功能</span><span class="badge-ok">已授权</span></div>
+                <div class="f-row"><span><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2" /><path d="M6.5 10h1M10.5 10h1M14.5 10h1M8 14h8" /></svg>输入监控</span><span class="badge-ok">已授权</span></div>
               </div>
             </li>
             <li>
-              <span class="step-no">03</span>
+              <span class="step-no">2</span>
+              <h3>核对配对码</h3>
+              <p>同一局域网里的电脑会自动出现。两边显示同一个 6 位码（每次配对都不一样），逐位核对后确认。</p>
+              <div class="step-art">
+                <div class="code" role="img" aria-label="配对码示例 428916">
+                  <span>4</span><span>2</span><span>8</span><span>9</span><span>1</span><span>6</span>
+                </div>
+              </div>
+            </li>
+            <li>
+              <span class="step-no">3</span>
               <h3>照桌面摆好屏幕</h3>
               <p>在布局图里把屏幕拖到和桌上一样的位置。亮起蓝色接缝的地方，鼠标就能跨过去。</p>
+              <div class="step-art art-seam" aria-hidden="true">
+                <span class="a-scr"></span>
+                <span class="a-scr"></span>
+                <i class="a-seam"></i>
+              </div>
             </li>
           </ol>
         </div>
       </section>
 
-      <!-- ============ 安全 ============ -->
-      <section class="section" id="security" aria-labelledby="security-title">
+      <!-- ============ 安全（全页唯一的深色带） ============ -->
+      <section class="section band-dark" id="security" aria-labelledby="security-title">
         <div class="wrap">
-          <header class="section-head center">
-            <p class="kicker">安全与隐私</p>
+          <header class="section-head">
             <h2 id="security-title">键盘输入只在你的局域网里走</h2>
             <p>你敲的每一个键都可能是密码。所以流界没有服务器、没有账号，也不需要联网登录。</p>
           </header>
 
           <div class="sec-body">
             <div class="p2p" aria-hidden="true">
-              <span class="node">MacBook Pro</span>
+              <span class="node"><small>内建显示器</small>MacBook Pro</span>
               <span class="wire"><span class="lock"
                 ><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg
               ></span></span>
-              <span class="node">书房台式机</span>
+              <span class="node"><small>显示器 1</small>书房台式机</span>
               <span class="cloud">
                 <svg class="i" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 00.6-8A6 6 0 006.2 9.5 4.3 4.3 0 007 18z" /><path d="M4 4l16 16" /></svg>
                 不经过任何服务器
@@ -490,75 +646,70 @@
       </section>
 
       <!-- ============ 手感 ============ -->
-      <section class="section section-alt" id="feel" aria-labelledby="feel-title">
-        <div class="wrap split">
+      <section class="section" id="feel" aria-labelledby="feel-title">
+        <div class="wrap">
           <header class="section-head">
-            <p class="kicker">手感</p>
             <h2 id="feel-title">为跟手而设计的细节</h2>
-            <p>跨屏好不好用，差别在几十毫秒里。这些是我们在 Mac 和 Windows 真机上一项项调出来的。</p>
+            <p>跨屏好不好用，差别在几十毫秒里。这些是在 Mac 和 Windows 真机上一项项调出来的。</p>
           </header>
 
-          <div>
           <ul class="tiles" aria-label="兜底释放">
             <li><b>500<i>ms</i></b><span>控制期间每隔这么久一次心跳</span></li>
             <li><b>1.5<i>s</i></b><span>收不到回应，就把键鼠还给本机</span></li>
             <li><b>3<i>s</i></b><span>被控制的一方没消息，就松开全部按键</span></li>
           </ul>
-          <div class="panel">
-          <p class="panel-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span>传输与手感细节</p>
-          <table class="spec">
-            <caption class="sr">传输与手感细节</caption>
-            <tbody>
-              <tr>
-                <th scope="row">鼠标位置</th>
-                <td>走不可靠数据报，网络停顿后直接跳到最新位置，不排队补帧</td>
-              </tr>
-              <tr>
-                <th scope="row">按键</th>
-                <td>走可靠流，按下和松开一个不丢</td>
-              </tr>
-              <tr>
-                <th scope="row">剪贴板</th>
-                <td>文字和文件各走单独的流，图片转成 PNG 走文件通道，大文件不挡键鼠</td>
-              </tr>
-              <tr>
-                <th scope="row">边缘浮光</th>
-                <td>键鼠来到这台电脑时，进来的那条屏幕边亮一道光，一眼看出现在在哪台；可在设置里关闭</td>
-              </tr>
-              <tr>
-                <th scope="row">屏幕熄灭</th>
-                <td>被控制的电脑熄屏后仍能切过去，键鼠一到屏幕就亮；也可以点「唤醒屏幕」，或让它连着时保持常亮</td>
-              </tr>
-              <tr>
-                <th scope="row">缩放无关</th>
-                <td>按逻辑点移动，4K@200% 和 1080p@100% 之间移动距离的手感一致</td>
-              </tr>
-              <tr>
-                <th scope="row">连接延迟</th>
-                <td>设备列表显示到每台电脑的延迟，偏高时给出建议；Mac 菜单栏的图标可以按延迟变绿、橙、红</td>
-              </tr>
-              <tr>
-                <th scope="row">媒体键</th>
-                <td>音量、静音和播放控制键跟着键鼠走，PC 键盘的音量旋钮也能调 Mac 的音量</td>
-              </tr>
-              <tr>
-                <th scope="row">低延迟模式</th>
-                <td>仅 macOS：有设备连着时临时关闭 AWDL，消除 Wi‑Fi 每秒一次的卡顿</td>
-              </tr>
-            </tbody>
-          </table>
-          </div>
-          </div>
+
+          <dl class="specs">
+            <div>
+              <dt>鼠标位置</dt>
+              <dd>走不可靠数据报，网络停顿后直接跳到最新位置，不排队补帧</dd>
+            </div>
+            <div>
+              <dt>按键</dt>
+              <dd>走可靠流，按下和松开一个不丢</dd>
+            </div>
+            <div>
+              <dt>剪贴板</dt>
+              <dd>文字和文件各走单独的流，图片转成 PNG 走文件通道，大文件不挡键鼠</dd>
+            </div>
+            <div>
+              <dt>防回弹</dt>
+              <dd>刚跨过去的 0.15 秒内不会从屏幕边切回来，手一抖不会弹回原来那台</dd>
+            </div>
+            <div>
+              <dt>边缘浮光</dt>
+              <dd>键鼠来到这台电脑时，进来的那条屏幕边亮一道光，一眼看出现在在哪台；可在设置里关闭</dd>
+            </div>
+            <div>
+              <dt>屏幕熄灭</dt>
+              <dd>被控制的电脑熄屏后仍能切过去，键鼠一到屏幕就亮；也可以点「唤醒屏幕」，或让它连着时保持常亮</dd>
+            </div>
+            <div>
+              <dt>缩放无关</dt>
+              <dd>按逻辑点移动，4K@200% 和 1080p@100% 之间移动距离的手感一致</dd>
+            </div>
+            <div>
+              <dt>连接延迟</dt>
+              <dd>设备列表显示到每台电脑的延迟，偏高时给出建议；Mac 菜单栏的图标可以按延迟变绿、橙、红</dd>
+            </div>
+            <div>
+              <dt>媒体键</dt>
+              <dd>音量、静音和播放控制键跟着键鼠走，PC 键盘的音量旋钮也能调 Mac 的音量</dd>
+            </div>
+            <div>
+              <dt>低延迟模式</dt>
+              <dd>仅 macOS：有设备连着时临时关闭 AWDL，消除 Wi‑Fi 每秒一次的卡顿</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
       <!-- ============ 下载 ============ -->
-      <section class="section" id="download" aria-labelledby="download-title">
+      <section class="section band-surface" id="download" aria-labelledby="download-title">
         <div class="wrap">
-          <header class="section-head center">
-            <p class="kicker">下载</p>
+          <header class="section-head">
             <h2 id="download-title">下载流界：macOS、Windows 与 Linux 安装包</h2>
-            <p>几台电脑尽量装同一个版本。支持 Windows 10 / 11（64 位）、macOS（Apple 芯片与 Intel 通用）和 Linux（x86_64，X11 与 Wayland）。Windows 和 macOS 版装好后会自动检查更新，提示后一键升级；Linux 版暂时要手动下载新版本。</p>
+            <p>几台电脑尽量装同一个版本。支持 Windows 10 / 11（64 位）、macOS（Apple 芯片与 Intel 通用）和 Linux（x86_64，X11 与 Wayland）。装好后会自动检查更新，提示后一键升级。</p>
           </header>
 
           <div class="dl">
@@ -613,10 +764,9 @@
       </section>
 
       <!-- ============ 常见问题 ============ -->
-      <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <section class="section" id="faq" aria-labelledby="faq-title">
         <div class="wrap split">
           <header class="section-head">
-            <p class="kicker">常见问题</p>
             <h2 id="faq-title">键鼠共享与安装常见问题</h2>
           </header>
 
@@ -648,15 +798,23 @@
             <details>
               <summary>Mac 用 Wi‑Fi 时，鼠标每秒顿一下怎么办？</summary>
               <p>
-                这是 macOS 的 AWDL（隔空投送、随航等功能用的无线通道）周期性占用网卡造成的。在流界设置里打开「低延迟模式」，有设备连着时会临时关闭 AWDL，断开后自动恢复；也可以改用网线。
+                这是 macOS 的 AWDL（隔空投送、随航等功能用的无线通道）周期性占用网卡造成的。在「设置 › 跨屏与键鼠」里打开「低延迟模式」，有设备连着时会临时关闭 AWDL，断开后自动恢复；也可以改用网线。
               </p>
             </details>
             <details>
               <summary>能复制文件和图片吗？</summary>
               <p>
-                都可以。在一台电脑上复制文字、文件（访达、资源管理器里复制也行），或者截图、复制一张图片，把键鼠切到另一台直接粘贴。文件会自动传过去，进度显示在侧栏。图片直接粘贴需要两台电脑都是
+                都可以。在一台电脑上复制文字、文件（访达、资源管理器里复制也行），或者截图、复制一张图片，把键鼠切到另一台直接粘贴。文件会自动传过去，进度显示在「文件传输」页，0.2.7 起收到文件或图片时还会发一条系统通知。图片直接粘贴需要两台电脑都是
                 0.2.0 或更新的版本，单张不超过 64 MB。富文本格式暂不同步，跨屏拖拽传输在后续计划里。
               </p>
+            </details>
+            <details>
+              <summary>界面能换成深色吗？</summary>
+              <p>可以（0.2.7 起）。在「设置 › 通用 › 外观」里选自动、浅色或深色，默认是自动，跟随系统。这个选择只记在这台电脑上，不随配对同步。</p>
+            </details>
+            <details>
+              <summary>传大文件时鼠标发卡怎么办？</summary>
+              <p>0.2.7 起可以在「文件传输」页给文件传输限速，可选 0.5、1、2、5、10 MB/s，给键鼠留出带宽。默认不限速。条件允许的话改用网线，传文件和跨屏都更稳。</p>
             </details>
             <details>
               <summary>支持 Linux 吗？Wayland 能用吗？</summary>
@@ -676,13 +834,13 @@
             <details>
               <summary>打游戏或演示时，能自动锁定键鼠吗？</summary>
               <p>
-                可以（0.2.5 起）。在「设置 › 跨屏与键鼠」里打开「全屏时锁定在本机」，或者把常用的游戏、演示、远程桌面软件加进应用名单。它们在前台时键鼠自动锁定在这台电脑，鼠标甩到屏幕边也不会切走，退出全屏或切到别的应用后恢复。Linux 的 Wayland 会话查不到前台应用，不支持这项。
+                可以（0.2.5 起）。在「设置 › 跨屏与键鼠」里打开「全屏时自动锁定在本机」，或者把常用的游戏、演示、远程桌面软件加进应用名单。它们在前台时键鼠自动锁定在这台电脑，鼠标甩到屏幕边也不会切走，退出全屏或切到别的应用后恢复。Linux 的 Wayland 会话查不到前台应用，不支持这项。
               </p>
             </details>
             <details>
               <summary>怎么知道两台电脑之间的网络好不好？</summary>
               <p>
-                0.2.5 起设备列表和设备详情里会显示到每台电脑的网络延迟，延迟偏高时给出处理建议（改用网线或 5 GHz Wi‑Fi、关掉 VPN、Mac 上打开低延迟模式）。Mac 上还可以在「设置 › 通用」或菜单栏的流界菜单里打开「在菜单栏显示网络状态」，菜单栏的流界图标会按延迟变成绿色（流畅）、橙色（一般）或红色（偏高）。
+                0.2.5 起设备列表和设备详情里会显示到每台电脑的网络延迟，延迟偏高时给出处理建议（改用网线或 5 GHz Wi‑Fi、关掉 VPN、Mac 上打开低延迟模式）。Mac 上还可以在「设置 › 通用」里打开「菜单栏图标显示延迟」（菜单栏的流界菜单里也能开关），菜单栏的流界图标会按延迟变成绿色（流畅）、橙色（一般）或红色（偏高）。
               </p>
             </details>
             <details>
@@ -704,12 +862,12 @@
             <details>
               <summary>用 Windows 键盘控制 Mac，Ctrl、Win、Alt 能按 Mac 的习惯来吗？</summary>
               <p>
-                可以。在 Mac 上的流界里打开「设置 › 跨屏与键鼠」，找到「Windows 键盘的修饰键」：Windows 习惯（Ctrl 当 ⌘ 用，默认）、Mac 键位（空格旁边的 Alt 当 ⌘ 用）、直通，或者分别指定每个键。
+                可以。在 Mac 上的流界里打开「快捷键」页，找到「Windows 键盘的修饰键」：Windows 习惯（Ctrl 当 ⌘ 用，默认）、Mac 键位（空格旁边的 Alt 当 ⌘ 用）、直通，或者分别指定每个键。
               </p>
             </details>
             <details>
               <summary>怎么更新？更新时会不会卡住键鼠？</summary>
-              <p>流界启动后会定期检查新版本，发现后在主界面提示。点「立即更新」后会先校验安装包签名，再松开远端按键、把键鼠还给本机，然后安装并自动重新打开。</p>
+              <p>流界启动后会定期检查新版本，发现后在主界面提示。想早点用上新功能，可以在「设置 › 软件更新」里打开「接收测试版」（0.2.7 起）。点「立即更新」后会先校验安装包签名，再松开远端按键、把键鼠还给本机，然后安装并自动重新打开。</p>
             </details>
             <details>
               <summary>添加设备时找不到另一台电脑怎么办？</summary>
@@ -721,9 +879,27 @@
 
       <!-- ============ 收尾 ============ -->
       <section class="final">
-        <div class="wrap final-row">
-          <h2>让桌上的电脑，<br class="br-sm" />共用一套键鼠。</h2>
-          <a class="btn btn-primary btn-lg" href="#download">下载流界</a>
+        <div class="wrap">
+          <div class="final-card band-dark">
+            <div class="final-text">
+              <h2>让桌上的电脑，<br />共用一套键鼠。</h2>
+              <p>免费、开源，Mac、Windows 和 Linux 都能装。</p>
+              <div class="cta-row">
+                <a class="btn btn-primary btn-lg" href="#download">
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" /></svg>
+                  下载流界
+                </a>
+                <a class="btn btn-ghost btn-lg" href="https://github.com/Hearion/FlowAcross">查看源代码</a>
+              </div>
+            </div>
+            <!-- 两块相贴的屏幕和一条接缝，光标来回 -->
+            <div class="final-art" aria-hidden="true">
+              <span class="s-scr"><small>内建显示器</small><b>MacBook Pro</b><em>macOS</em></span>
+              <span class="s-scr on"><small>显示器 1</small><b>书房台式机</b><em>Windows</em><i class="s-state">控制中</i></span>
+              <i class="s-seam"></i>
+              <svg class="s-cur" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.6L10 18.5z" /></svg>
+            </div>
+          </div>
         </div>
       </section>
     </main>
