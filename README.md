@@ -1,3 +1,91 @@
+# FlowAcross 流界
+
+**One keyboard and mouse, across all your screens.**
+
+English | [中文](#中文说明)
+
+Put several computers on your desk, move the mouse off the edge of one screen and it appears on the next computer's screen. The keyboard follows, and text, files and screenshots you copy on one computer can be pasted on another. Windows, macOS and Linux (X11, and Wayland on Hyprland, Sway, GNOME and KDE) can all control each other. Computers connect directly over the local network with end-to-end encryption. No account needed.
+
+FlowAcross is free and open source under the [GNU GPL v3.0](https://github.com/Hearion/FlowAcross/blob/main/LICENSE) (GPL-3.0-only). The source code is at [Hearion/FlowAcross](https://github.com/Hearion/FlowAcross); this repository only holds the installers, update files and the website.
+
+The interface follows the system language: Chinese on a Chinese system, English everywhere else. You can change it in Settings › General › Language. Versions before 0.2.8 are Chinese only.
+
+## Download
+
+Get the latest release from the [**Latest release**](https://github.com/Hearion/FlowAcross-releases/releases/latest) page (under Assets):
+
+| System | File | Notes |
+|---|---|---|
+| Windows 10 / 11 (64-bit) | `FlowAcross_<version>_x64-setup.exe` | Installer |
+| macOS (Intel and Apple silicon) | `FlowAcross_<version>_universal.dmg` | Open it and drag FlowAcross into Applications |
+| Debian / Ubuntu (x86_64) | `FlowAcross_<version>_amd64.deb` | `sudo apt install ./FlowAcross_<version>_amd64.deb` |
+| Arch, CachyOS, Manjaro, … (x86_64) | `FlowAcross_<version>_x86_64.pkg.tar.zst` | `sudo pacman -U <file>.pkg.tar.zst` |
+| Other Linux distributions (x86_64) | `FlowAcross_<version>_amd64.AppImage` | `chmod +x` it and run |
+
+The other files on the release page (`.sig`, `.app.tar.gz`, `latest.json`) are used by the in-app updater; you don't need them. Releases marked Pre-release are betas.
+
+## Install
+
+**Windows**: The installer isn't code-signed yet, so SmartScreen may say "Windows protected your PC". Click "More info → Run anyway". When the firewall asks, allow access on **private networks**, and make sure your network is set to Private (public networks block device discovery).
+
+**macOS**: The first time you open it, macOS may say it can't verify the developer. Go to System Settings › Privacy & Security and click "Open Anyway" near the bottom. Then grant Accessibility and Input Monitoring (to capture and simulate the keyboard and mouse) and Local Network (to find other computers). You may need to quit and reopen FlowAcross after granting Input Monitoring.
+
+**Linux**: Works on X11 and Wayland; FlowAcross detects the session when it starts.
+- Hyprland, Sway and other wlroots compositors, and X11: no authorization needed.
+- GNOME 45+ and KDE Plasma 6.1+ on Wayland: works through the desktop portal. Allow the system prompt the first time; keyboard and mouse capture has to be allowed again each time FlowAcross starts.
+- On Wayland some features are unavailable because apps can't see the global keyboard: "hold a key to switch", switching away with Ctrl + Alt + ←/→ (bind `flowacross --switch right` / `left` / `home` / a device name to a desktop shortcut instead), key mapping, and auto-lock by app.
+- GNOME needs the AppIndicator extension to show the tray icon. If you run a firewall, allow FlowAcross through it.
+
+Linux support is still maturing. Please report problems in [Issues](https://github.com/Hearion/FlowAcross-releases/issues) with your distribution, desktop environment (compositor) and their versions.
+
+## Getting started
+
+1. Install and open FlowAcross on each computer. They must be on the **same local network**.
+2. Click "Add device", pick the other computer, check that both show the same 6-digit pairing code, and confirm on both.
+3. In the device layout, drag the screens to match how they sit on your desk, so neighboring edges touch (the shared edge lights up).
+4. Push the mouse across a shared edge to switch to the other computer. You can also press Ctrl + Alt + ←/→ (⌃⌥←/→ on a Mac).
+
+Paired computers reconnect automatically whenever FlowAcross is running. Closing the window keeps FlowAcross running in the tray (menu bar). Turn on "Start at login" in Settings › General to have it start in the background.
+
+- **Copy files and images**: copy text, files or screenshots on one computer, switch over and paste. Files are transferred automatically (files over 1 GB wait for you to click "Accept").
+- **Windows keyboard on a Mac**: choose what Ctrl, Win and Alt map to in the Mac's Settings › Crossing & input.
+- **Asleep screens**: you can still switch to a computer whose screen went to sleep; it wakes up. "Wake screen" in the device details does the same.
+- **Shortcuts and key mapping**: change the shortcuts for switching left / right or to a specific computer, or send a key combination to another computer without switching to it.
+- **Switch without the mouse**: the tray menu's "Switch keyboard & mouse to", the button in device details, or the command `flowacross --switch right` (also `left`, `home` or a device name).
+- **Layout sync**: drag the screens on one computer and the others follow.
+- **Auto-lock**: keep the keyboard and mouse on this computer while a full-screen app or an app from your list is in front (games, presentations, remote desktop).
+- **Connection help**: when a device can't connect, FlowAcross explains the likely cause (not found, different networks, firewall, version mismatch, …) and what to do. Latency to each computer is shown in the device list.
+- **Pause and lock**: pausing sharing stops keyboard, mouse, clipboard and file sharing in both directions. "Lock to this computer" only keeps the keyboard and mouse from leaving this computer.
+
+All computers should run the same version; pairing a new device requires the latest version on both.
+
+## Updates
+
+FlowAcross checks for updates at startup and every 6 hours and shows a notice when one is available. Click "Update now" and it reopens after installing. Update packages are signed and verified before installing. You can check manually or turn off automatic checks in Settings › Software update.
+
+## Known limitations
+
+- On Windows, FlowAcross can't control windows running as administrator or UAC prompts (unless FlowAcross also runs as administrator), and Ctrl+Alt+Del can't be sent.
+- macOS blocks keyboard capture while you type a password (Secure Input).
+- If a woken screen stops at the lock screen, type the password on that computer itself.
+- Office, hotel and public Wi‑Fi networks often block device discovery. Try a home network or a phone hotspot first.
+- A Mac on Wi‑Fi may stutter about once a second because of AWDL (the peer-to-peer Wi‑Fi used by AirDrop, Handoff and Universal Control). Turn on Settings › Crossing & input › Low-latency mode on the Mac to disable AWDL while computers are connected (AirDrop, Handoff and Universal Control are unavailable meanwhile).
+- The clipboard syncs plain text, files and images; rich text formatting isn't synced.
+
+## Troubleshooting
+
+Tray (menu bar) icon → Open log folder, or Settings › About › Open log folder. Send the logs from both computers along with your report.
+
+- Windows: `%APPDATA%\app.flowacross.desktop\logs\`
+- macOS: `~/Library/Application Support/app.flowacross.desktop/logs/`
+- Linux: `~/.local/share/app.flowacross.desktop/logs/`
+
+See also the [privacy notice](https://github.com/Hearion/FlowAcross/blob/main/PRIVACY.md) and the [code signing policy](https://github.com/Hearion/FlowAcross/blob/main/docs/code-signing-policy.md).
+
+---
+
+<a id="中文说明"></a>
+
 # 流界 FlowAcross
 
 **一套键鼠，自由跨屏。**
@@ -110,7 +198,7 @@ Linux 版仍在完善中：Hyprland 有用户实测可用，其他桌面还没�
 
 ---
 
-本仓库只存放安装包、更新文件和官网页面（`docs/`），不包含源代码。流界是开源软件，以 [GNU GPL v3.0](https://github.com/Hearion/FlowAcross/blob/main/LICENSE)（GPL-3.0-only）发布，源代码和构建方法在 [Hearion/FlowAcross](https://github.com/Hearion/FlowAcross)；另见[隐私说明](https://github.com/Hearion/FlowAcross/blob/main/PRIVACY.md)和[代码签名政策](https://github.com/Hearion/FlowAcross/blob/main/docs/code-signing-policy.md)。
+本仓库只存放安装包、更新文件和官网页面（`docs/`），不包含源代码。流界是开源软件，以 [GNU GPL v3.0](https://github.com/Hearion/FlowAcross/blob/main/LICENSE)（GPL-3.0-only）发布（本仓库的 [LICENSE](LICENSE) 是同一份），源代码和构建方法在 [Hearion/FlowAcross](https://github.com/Hearion/FlowAcross)；另见[隐私说明](https://github.com/Hearion/FlowAcross/blob/main/PRIVACY.md)和[代码签名政策](https://github.com/Hearion/FlowAcross/blob/main/docs/code-signing-policy.md)。
 
 ## 官网维护
 
