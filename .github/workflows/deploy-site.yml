@@ -67,6 +67,28 @@ jobs:
           printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
 
+      - name: 核对 ECS 目标和主机指纹
+        env:
+          CONFIGURED_HOST: ${{ secrets.DEPLOY_HOST }}
+          CONFIGURED_PORT: ${{ secrets.DEPLOY_PORT }}
+        run: |
+          if [ "$CONFIGURED_HOST" = "182.92.133.68" ]; then
+            echo "DEPLOY_HOST matches the verified ECS address."
+          else
+            echo "::warning::DEPLOY_HOST differs from the verified ECS address."
+          fi
+          if [ "${CONFIGURED_PORT:-22}" = "22" ]; then
+            echo "SSH port is 22."
+          else
+            echo "::warning::The configured SSH port differs from 22."
+          fi
+          if ssh-keygen -F "182.92.133.68" -f "$HOME/.ssh/known_hosts" | grep -F 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE0O9T/mJX0Lw+dKyrrmptgk+EPlEHlXg6vAUpMOJPUv' >/dev/null; then
+            echo "DEPLOY_KNOWN_HOSTS matches the verified ECS public host key."
+          else
+            echo "::warning::DEPLOY_KNOWN_HOSTS does not contain the verified ECS public host key."
+          fi
+          curl -fSs --connect-timeout 8 --max-time 12 -o /dev/null -w 'ECS HTTPS response: %{http_code}\n' https://flow.bapihou.com/ || true
+
       - name: 同步网站文件
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
