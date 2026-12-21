@@ -4,13 +4,8 @@ name: 部署官网
 
 on:
   push:
-    branches: [main]
-    paths:
-      - "docs/**"
-      - ".github/workflows/deploy-site.yml"
-  workflow_dispatch:
+    branches: [test/ecs-deploy-dry-run-20261221-194415]
 
-# 连续推送时只保留最新的一次，正在进行的部署不打断（避免网站目录同步到一半）。
 concurrency:
   group: deploy-site
   cancel-in-progress: false
@@ -85,7 +80,7 @@ jobs:
           #   .user.ini（宝塔的防跨站设置，带不可删除属性）、.well-known（申请 SSL 证书用）、
           #   .htaccess、宝塔自动生成的 404.html。
           # CNAME、.nojekyll 只给 GitHub Pages 用，不传。
-          rsync -rltvz --delete-after \
+          rsync --dry-run -rltvz --delete-after \
             --chmod=D755,F644 \
             --filter='P /.user.ini' \
             --filter='P /.well-known/' \
